@@ -1,6 +1,6 @@
 FROM python:3.15
 
-RUN adduser bbs
+RUN groupadd --gid 1000 bbs && useradd --uid 1000 --gid 1000 -m bbs
 USER bbs
 
 WORKDIR /home/bbs
