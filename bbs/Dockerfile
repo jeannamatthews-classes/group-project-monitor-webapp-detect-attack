@@ -1,6 +1,8 @@
 FROM python:3.15
 
+
 RUN adduser bbs
+RUN mkdir -p /var/log/bbs && chown -R bbs:bbs /var/log/bbs 
 USER bbs
 
 WORKDIR /home/bbs

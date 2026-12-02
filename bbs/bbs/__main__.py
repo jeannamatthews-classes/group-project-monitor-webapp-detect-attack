@@ -4,9 +4,31 @@ import bbs.posts as posts
 import bbs.users as users
 from bbs.db import init_db
 
+import logging  # ADDED: provides Python's logging tools
+import os  # ADDED: creates the log directory if it doesn't exist
+from logging.handlers import RotatingFileHandler  # ADDED: writes logs to a file and limits its size
+
 db = init_db()
 
 app = Flask(__name__)
+
+
+os.makedirs("/var/log/bbs", exist_ok=True)  # ADDED: ensures the container's log directory exists
+
+file_handler = RotatingFileHandler(  # ADDED: sends app log entries to a file
+    "/var/log/bbs/app.log",  # ADDED: log file path inside the container
+    maxBytes=1_000_000,  # ADDED: starts a new log file after about 1 MB
+    backupCount=3,  # ADDED: keeps up to 3 older log files
+)  # ADDED: closes the file-handler setup
+file_handler.setFormatter(logging.Formatter(  # ADDED: sets the format for each log line
+    "%(asctime)s %(levelname)s %(message)s"  # ADDED: includes timestamp, severity, and message
+))  # ADDED: closes the formatter setup
+file_handler.setLevel(logging.INFO)  # ADDED: records INFO-level events and more severe ones
+
+app.logger.addHandler(file_handler)  # ADDED: connects the file handler to Flask's logger
+app.logger.setLevel(logging.INFO)  # ADDED: allows INFO-level events through Flask's logger
+
+app.logger.info("monitoring test")  # ADDED TEMPORARILY: writes a test line; remove after confirming the file appears
 
 @app.route("/")
 def main_page():
