@@ -9,7 +9,7 @@ services:
     volumes:
       - ./logs:/var/log/bbs
   postgres:
-    image: postgres
+    image: postgres:19.0
     container_name: postgres
     environment:
       - POSTGRES_PASSWORD=postgres
