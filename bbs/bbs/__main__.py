@@ -50,8 +50,9 @@ def enroll_page():
         if users.create_user(user,paswd,db):
             r = make_response(redirect("/"))
             r.set_cookie("username",user)
-            if not secure_auth:
-                r.set_cookie("password",paswd)
+            if secure_auth:
+                paswd = users.make_valid_cookie(paswd)
+            r.set_cookie("password",paswd)
             return r
         else:
             # If name is already in use

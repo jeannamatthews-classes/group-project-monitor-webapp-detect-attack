@@ -52,6 +52,17 @@ def check_auth(username: str, password: str, db: psycopg2.connection, secure: bo
         else: 
             return False
 
+def make_valid_cookie(password: str):
+    # hashed (unsalted) password and return a valid cookie 
+
+    expire = int((datetime.utcnow() - datetime(1970, 1, 1)).total_seconds()) + 300
+
+    pre_digest: str = password + ":" + str(expire)
+    real_digest: str = hashlib.sha256(pre_digest.encode('utf-8')).hexdigest()
+
+    cookie = real_digest + ":" + str(expire)
+    return cookie
+
 def validate_user_cookie(r: request, db: psycopg2.connection, secure: bool):
     # return username based on cookie, and only if it is a valid login
     # if invalid or no user cookie, return none
