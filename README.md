@@ -4,8 +4,7 @@ Final project for CS 457/557 exploring how to attack and defend a small web appl
 
 ## BBS (Bulletin Board System)
 The basic bulletin board app is implemented.
-Build with `docker compose build` and 
-run with `docker compose up`
+Build with `docker compose build` and run with `docker compose up`
 
 ### Database Schema
 Store posts in db as
@@ -54,8 +53,8 @@ Usernames and passwords are sent in cleartext when `SECURE_AUTH` is set to `FALS
 
 ### Demonstration
 The "attacker" connects to the mitmproxy instance on port 8001, and can inspect all traffic
-on port 8000. The regular endpoint is still available on port 5000, and is not inspected by
-mitmproxy.
+on port 8000. The normal HTTP endpoint is on 5080, and the HTTPS endpoint is on 5443.
+MitM proxy will respond to HTTP and HTTPS, but it will have the wrong certificate.
 
 Inspecting any authenticated connection to the server will reveal the user's credentials in
 plaintext in the cookies.
