@@ -3,6 +3,7 @@ from flask import Flask, render_template, request, redirect
 import bbs.kafka as kafka
 import bbs.posts as posts
 import bbs.users as users
+import logging
 from bbs.db import init_db
 from os import getenv
 
@@ -13,6 +14,7 @@ fix_sqli = getenv("FIX_SQLI").upper() == "TRUE"
 db = init_db()
 
 app = Flask(__name__)
+logging.basicConfig(level=logging.INFO)
 
 @app.route("/")
 def main_page():
