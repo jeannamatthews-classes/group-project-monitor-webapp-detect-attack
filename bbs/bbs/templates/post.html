@@ -6,12 +6,6 @@
 </head>
 
 <body>
-    {% if mode == "Protected" %}
-        <h1>New Post <span style="color: green;">(Protected)</span></h1>
-    {% else %}
-        <h1>New Post <span style="color: red;">(Vulnerable)</span></h1>
-    {% endif %}
-
     <form id="newpost">
         <label for="content">Post Content: </label><br>
         <textarea name="content" style="width: 90%;" rows="24" form="newpost"></textarea>
