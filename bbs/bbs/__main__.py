@@ -63,6 +63,18 @@ def post_page():
         posts.create_post(user, content, db)
         return redirect("/")
     else:
-        return render_template("post.html")
+        return render_template("post.html", mode="Vulnerable")
+    
+@app.route("/post_safe")
+def post_safe_page():
+    content = request.args.get("content")
+    if content is not None:
+        user = users.validate_user_cookie(request, db)
+        if user is None:
+            return redirect("/login")
+        posts.create_post_safe(user, content, db)
+        return redirect("/")
+    else:
+        return render_template("post.html", mode="Protected")
 
 app.run(host="0.0.0.0",port=5000)
