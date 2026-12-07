@@ -72,3 +72,17 @@ plaintext in the cookies.
 Setting `SECURE_AUTH` to `TRUE` passes a salted hash of the password that expires every 5 minutes.
 This does not entirely prevent session stealing, but it limits it to a given period of time.
 Using TLS, a user can verify that they are on the legitimate site by checking the certificate.
+
+## Message Publisher
+A small service that publishes new BBS posts via WebSocket to provide live updates to clients. Build with `docker compose build message-publisher` and run with `docker compose up`.
+
+The service hosts a small web page at http://localhost:8080 that connects to the WebSocket and updates dynamically as messages are received. 
+
+### Apache Kafka Integration
+The Message Publisher service consumes messages from the `messages` topic in the Kafka message broker. These messages are pushed to the WebSocket.
+
+### Vulnerabilities
+The service uses old Spring Boot 2.4.13, Log4J 2.13.3, and related libraries. The Log4J library is vulnerable to [CVE-2021-44228](https://nvd.nist.gov/vuln/detail/cve-2021-44228), commonly referred to Log4Shell. To make the app exploitable, the username and content for each BBS post is logged. An attacker could include JNDI message lookup substitutions in their posts.
+
+### Note on AI Usage
+Microsoft Copilot chat, provide by Clarkson as a part of Office 365, was used to generate most of the Message Publisher service and the included "BBS Messages" web page. Modifications were made to use older libraries and Java 8 and to insert a vulnerable logging statement.
