@@ -1,5 +1,6 @@
 from flask import make_response
 from flask import Flask, render_template, request, redirect
+import bbs.kafka as kafka
 import bbs.posts as posts
 import bbs.users as users
 from bbs.db import init_db
@@ -72,6 +73,8 @@ def post_page():
             posts.create_post_safe(user,content,db)
         else:
             posts.create_post(user, content, db)
+
+        kafka.send_post(user, content)
         return redirect("/")
     else:
         return render_template("post.html")

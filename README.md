@@ -2,9 +2,12 @@
 
 Final project for CS 457/557 exploring how to attack and defend a small web application environment.
 
-## BBS (Bulletin Board System)
+## BBS
 The basic bulletin board app is implemented.
-Build with `docker compose build` and run with `docker compose up`
+
+Build with `docker compose build bbs` and run with `docker compose up`.
+
+The app is available at http://localhost:5000.
 
 ### Database Schema
 Store posts in db as
@@ -13,9 +16,15 @@ id (pk), uid (fk -> users.id), content
 Store users in db as
 id (pk), username, password
 
+### Apache Kafka Integration
+When a post is written to the database, it is also published to Apache Kafka so other services can consume new messages. The post is published as a JSON string:
+
+```json
+{'user': '<USERNAME>', 'body': '<POST CONTENT>'}
+```
+
 ### Vulnerabilities
-The username and password are stored in a plaintext cookie, which makes MitM attacks
-easy. 
+The username and password are stored in a plaintext cookie, which makes MitM attacks easy. 
 
 The post creation process is subject to SQL injection.
 
