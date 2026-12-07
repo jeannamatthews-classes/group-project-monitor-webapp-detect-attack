@@ -5,10 +5,18 @@ services:
     environment:
       - SECURE_AUTH=${SECURE_AUTH:-FALSE}
       - FIX_SQLI=${FIX_SQLI:-FALSE}
-    ports:
-      - 127.0.0.1:5000:5000
+    expose:
+      - 5000
     depends_on:
       - postgres
+  proxy:
+    build: ./nginx
+    container_name: proxy
+    ports:
+      - 5080:80
+      - 5443:443
+    depends_on:
+      - bbs
   postgres:
     image: postgres:19.0
     container_name: postgres
