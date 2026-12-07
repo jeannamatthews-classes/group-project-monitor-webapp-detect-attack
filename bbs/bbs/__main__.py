@@ -4,6 +4,9 @@ import bbs.posts as posts
 import bbs.users as users
 from bbs.db import init_db
 
+# vunlerability fix flags go here
+secure_auth = True
+
 db = init_db()
 
 app = Flask(__name__)
@@ -11,7 +14,7 @@ app = Flask(__name__)
 @app.route("/")
 def main_page():
     p = posts.get_posts(db)
-    u = users.validate_user_cookie(request,db)
+    u = users.validate_user_cookie(request,db,secure_auth)
     return render_template("home.html", posts=p, user=u)
 
 @app.route("/login")
@@ -19,16 +22,16 @@ def login_page():
     user = request.args.get("user")
     paswd = request.args.get("paswd")
     if user is not None and paswd is not None:
-        if users.check_auth(user,paswd,db):
+        if users.check_auth(user,paswd,db, secure_auth):
             r = make_response(redirect("/"))
             r.set_cookie("username",user)
             r.set_cookie("password",paswd)
             return r
         else:
             # When user enters invalid credentials
-            return render_template("login.html", try_again = True)
+            return render_template("login.html", try_again = True, secure = secure_auth)
     else:
-        return render_template("login.html", try_again = False)
+        return render_template("login.html", try_again = False, secure = secure_auth)
 
 @app.route("/logout")
 def logout_page():
@@ -45,19 +48,20 @@ def enroll_page():
         if users.create_user(user,paswd,db):
             r = make_response(redirect("/"))
             r.set_cookie("username",user)
-            r.set_cookie("password",paswd)
+            if not secure_auth:
+                r.set_cookie("password",paswd)
             return r
         else:
             # If name is already in use
-            return render_template("enroll.html", try_again = True)
+            return render_template("enroll.html", try_again = True, secure = secure_auth)
     else:
-        return render_template("enroll.html", try_again = False)
+        return render_template("enroll.html", try_again = False, secure = secure_auth)
 
 @app.route("/post")
 def post_page():
     content = request.args.get("content")
     if content is not None:
-        user = users.validate_user_cookie(request,db)
+        user = users.validate_user_cookie(request,db,secure_auth)
         if user is None:
             return redirect("/login")
         posts.create_post(user, content, db)
