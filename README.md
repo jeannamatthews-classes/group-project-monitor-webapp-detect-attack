@@ -7,7 +7,7 @@ The basic bulletin board app is implemented.
 
 Build with `docker compose build bbs` and run with `docker compose up`.
 
-The app is available at http://localhost:5000.
+The app is available at http://localhost:5080 or https://localhost:5443.
 
 ### Database Schema
 Store posts in db as
@@ -92,3 +92,78 @@ If you include a valid DNS server in a BBS post like `${jndi:dns://8.8.8.8/googl
 
 ### Note on AI Usage
 Microsoft Copilot chat, provide by Clarkson as a part of Office 365, was used to generate most of the Message Publisher service and the included "BBS Messages" web page. Modifications were made to use older libraries and Java 8 and to insert a vulnerable logging statement.
+
+## Network Diagram
+
+```mermaid
+flowchart LR
+    c(Clients)
+    subgraph frontend["Frontend services"]
+        nginx["nginx"]
+        bbs["BBS"]
+        mp["Message Publisher"]
+    end
+    subgraph backend["Backend services"]
+        p["PostgreSQL"]
+        k["Apache Kafka"]
+    end
+    subgraph Attacker
+        mitm["mitmproxy"]
+    end
+    c ---|"HTTP - 8000\nHTTPS - 8001"| mitm
+    c ---|"HTTP - 5080\nHTTPS - 5443"| nginx
+    c ---|"HTTP/WS\nPort 8080"| mp
+    mitm ----|"HTTP\nPort 5000"| bbs
+    nginx ---|"HTTP\nPort 5000"| bbs
+    bbs <--->|"Port 5432"| p
+    bbs --->|"Port 9092"| k
+    mp <---|"Port 9092"| k
+```
+
+## Software Sequence Diagrams
+
+### BBS
+
+#### Logged in User - Create a New Post
+
+```mermaid
+sequenceDiagram
+    participant C1 as BBS Client
+    participant B as BBS Service
+    participant P as PostgreSQL
+    participant K as Apache Kafka
+    C1->>B: Browse to /post
+    B->>B: Render post page
+    B->>C1: Return post page
+    C1->>B: Create new post
+    B->>P: Store post
+    B->>K: Publish post to message broker
+    B->>C1: Redirect to main page
+    C1->>B: Request main page
+    B->>P: Get all posts
+    P->>B: Return posts
+    B->>P: Get current user
+    P->>B: Return user
+    B->>B: Validate user
+    B->>B: Render main page
+    B->>C1: Return main page
+```
+
+### Message Publisher
+
+#### View New Posts
+
+```mermaid
+sequenceDiagram
+    participant C2 as BBS Message Publisher Client
+    participant M as Message Publisher Service
+    participant K as Apache Kafka
+    M->>K: Subscribe to "messages" topic
+    C2->>M: Browse to /
+    C2->>M: Connect to WebSocket
+    K->>M: New message posted to "messages" topic
+    M->>M: Forward message from Kafka consumer to WebSocket broker
+    M->>C2: Send WebSocket message
+    C2->>C2: Process WebSocket message
+    C2->>C2: Update list of displayed messages
+```
