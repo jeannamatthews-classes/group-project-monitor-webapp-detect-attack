@@ -9,8 +9,9 @@ services:
     volumes:
       - ./logs:/var/log/bbs
   postgres:
-    image: postgres
+    image: postgres:19.0
     container_name: postgres
+    command: ["postgres", "-c", "log_statement=all"]
     environment:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=bbs
