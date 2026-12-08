@@ -1,5 +1,9 @@
 from flask import request
 import psycopg2
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 
 def create_user(username: str, password: str, db: psycopg2.connection):
@@ -18,14 +22,19 @@ def check_auth(username: str, password: str, db: psycopg2.connection) -> bool:
     cur = db.cursor()
     cur.execute("SELECT password FROM users WHERE username = %s",(username,))
     real_passwd = cur.fetchone()
-    if real_passwd is None:
-        return False
-    else:
-        real_passwd = real_passwd[0]
     cur.close()
+    
+    if real_passwd is None:
+        logger.warning("Authentication failed")
+        return False
+
+    real_passwd = real_passwd[0]
+
     if password == real_passwd:
+        logger.info("Authentication succeeded")
         return True
-    else: 
+    else:
+        logger.warning("Authentication failed")
         return False
 
 def validate_user_cookie(r: request, db: psycopg2.connection):
