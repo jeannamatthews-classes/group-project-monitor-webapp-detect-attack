@@ -84,5 +84,11 @@ The Message Publisher service consumes messages from the `messages` topic in the
 ### Vulnerabilities
 The service uses old Spring Boot 2.4.13, Log4J 2.13.3, and related libraries. The Log4J library is vulnerable to [CVE-2021-44228](https://nvd.nist.gov/vuln/detail/cve-2021-44228), commonly referred to Log4Shell. To make the app exploitable, the username and content for each BBS post is logged. An attacker could include JNDI message lookup substitutions in their posts.
 
+#### Precursor to Log4Shell - Cause a DNS lookup or LDAP query
+
+To cause warnings in the Message Publisher service logs, follow the console log with the command `docker compose logs -f message-publisher` and create new BBS posts that include messages like `${jndi:ldap://127.0.0.1}` or `${jndi:dns://127.0.0.1/example.com}`. Stack traces should be printed to the logs as Log4J attempts to connect to LDAP or DNS.
+
+If you include a valid DNS server in a BBS post like `${jndi:dns://8.8.8.8/google.com}` or `${jndi:dns://1.1.1.1/cloudflare.com}`, the log entry will include the classname and hashcode of a Java `DnsContext` object as Java is trying to make a DNS query. An attacker could direct DNS queries to their own server as a way of scanning for vulnerable services.
+
 ### Note on AI Usage
 Microsoft Copilot chat, provide by Clarkson as a part of Office 365, was used to generate most of the Message Publisher service and the included "BBS Messages" web page. Modifications were made to use older libraries and Java 8 and to insert a vulnerable logging statement.
