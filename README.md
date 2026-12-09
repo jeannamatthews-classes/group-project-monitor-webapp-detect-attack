@@ -46,7 +46,7 @@ Submit any of the below strings on `/post` while authenticated.
 
 ### Mitigation
 Setting `FIX_SQLI` to `TRUE` uses safe versions of the post function that are immune to SQL injection. 
-This is acheived using parameterized queries.
+This is achieved using parameterized queries.
 
 ## MitM Credential Stealing Demonstration and Mitigation
 Usernames and passwords are sent in cleartext when `SECURE_AUTH` is set to `FALSE` (default).
