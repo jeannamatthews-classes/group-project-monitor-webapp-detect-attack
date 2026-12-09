@@ -3,6 +3,33 @@
 
 <head>
     <title>BBS New User</title>
+    {% if secure %}
+    <script>
+        window.addEventListener("load", () => {
+            async function digestMessage(message) {
+                // https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest
+                const msgUint8 = new TextEncoder().encode(message); // encode as (utf-8) Uint8Array
+                const hashBuffer = await window.crypto.subtle.digest("SHA-256", msgUint8); // hash the message
+                const hashHex = new Uint8Array(hashBuffer).toHex(); // Convert ArrayBuffer to hex string.
+                return hashHex;
+            }
+
+            const form = document.querySelector("#enroll-form");
+            const paswd = document.querySelector("#paswd")
+
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+
+                digestMessage(paswd.value).then(
+                    (paswd_hash) => {
+                        paswd.value = paswd_hash
+                        form.submit()
+                    }
+                )
+            });
+        });
+    </script>
+    {% endif %}
 </head>
 
 <body>
@@ -12,7 +39,7 @@
         <h2 style="color: red;">Name already in use</h2>
     {% endif %}
 
-    <form>
+    <form id="enroll-form">
         <label for="user">Username: </label><br>
         <input type="text" id="user" name="user" autocorrect="off">
         <br>
