@@ -1,0 +1,5 @@
+<decoder name="flask_app">
+  <prematch>WAZUH_TEST_EVENT</prematch>
+  <regex>WAZUH_TEST_EVENT</regex>
+  <order>log_message</order>
+</decoder>
