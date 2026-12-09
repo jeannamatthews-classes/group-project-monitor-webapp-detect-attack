@@ -4,8 +4,7 @@ Final project for CS 457/557 exploring how to attack and defend a small web appl
 
 ## BBS (Bulletin Board System)
 The basic bulletin board app is implemented.
-Build with `docker compose build` and 
-run with `docker compose up`
+Build with `docker compose build` and run with `docker compose up`
 
 ### Database Schema
 Store posts in db as
@@ -21,11 +20,10 @@ easy.
 The post creation process is subject to SQL injection.
 
 ## SQL Injection Demonstration and Prevention  
-### 1. Vulnerable Endpoint (`/post`)
-- Handled by `create_post()` in `bbs/bbs/posts.py`.
-- Uses Python f-strings (`f"INSERT INTO posts (uid, content) VALUES ({uid},'{body}');"`) instead of parameterized queries, allowing stacked SQL queries.
+The `/post` endpoint is vulnerable to SQL injection when `FIX_SQLI` is set to `FALSE` (default).
 
-#### Test Payloads (Submit via `/post` while logged in)
+#### Demonstration
+Submit any of the below strings on `/post` while authenticated.
 1. **Exfiltrate `users` table into the public message board:**
    ```sql
    hello'); INSERT INTO posts (uid, content) SELECT id, username || ':' || password FROM users; --
@@ -46,7 +44,22 @@ The post creation process is subject to SQL injection.
     ```sql
     bye'); DROP TABLE users CASCADE; --
 
-### 2. Prevention (`/post_safe`, `/login`, `/enroll`)
-- `/post_safe` calls `create_post_safe()` in `bbs/bbs/posts.py`, which uses PostgreSQL `%s` parameterized queries for both the `username` lookup and the `INSERT` statements. 
-- `/login` and `/enroll` in `bbs/bbs/users.py` also use `%s` parameterized queries.
-- Therefore submitting any payload to the above `/post_safe` stores the string as a harmless plain text, preventing SQL Injection attacks. 
+### Mitigation
+Setting `FIX_SQLI` to `TRUE` uses safe versions of the post function that are immune to SQL injection. 
+This is achieved using parameterized queries.
+
+## MitM Credential Stealing Demonstration and Mitigation
+Usernames and passwords are sent in cleartext when `SECURE_AUTH` is set to `FALSE` (default).
+
+### Demonstration
+The "attacker" connects to the mitmproxy instance on port 8001, and can inspect all traffic
+on port 8000. The normal HTTP endpoint is on 5080, and the HTTPS endpoint is on 5443.
+MitM proxy will respond to HTTP and HTTPS, but it will have the wrong certificate.
+
+Inspecting any authenticated connection to the server will reveal the user's credentials in
+plaintext in the cookies.
+
+### Mitigation
+Setting `SECURE_AUTH` to `TRUE` passes a salted hash of the password that expires every 5 minutes.
+This does not entirely prevent session stealing, but it limits it to a given period of time.
+Using TLS, a user can verify that they are on the legitimate site by checking the certificate.

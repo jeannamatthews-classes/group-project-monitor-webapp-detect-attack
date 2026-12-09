@@ -2,10 +2,21 @@ services:
   bbs:
     build: ./bbs
     container_name: bbs
-    ports:
-      - 127.0.0.1:5000:5000
+    environment:
+      - SECURE_AUTH=${SECURE_AUTH:-FALSE}
+      - FIX_SQLI=${FIX_SQLI:-FALSE}
+    expose:
+      - 5000
     depends_on:
       - postgres
+  proxy:
+    build: ./nginx
+    container_name: proxy
+    ports:
+      - 5080:80
+      - 5443:443
+    depends_on:
+      - bbs
   postgres:
     image: postgres:19.0
     container_name: postgres
@@ -13,3 +24,10 @@ services:
     environment:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=bbs
+  mitmproxy:
+    image: mitmproxy/mitmproxy:12.3.1
+    container_name: mitmproxy
+    ports:
+      - 8000:8080
+      - 8001:8081
+    command: ["mitmweb","--web-host","0.0.0.0","--mode","reverse:http://bbs:5000/","--set","web_password=password"]

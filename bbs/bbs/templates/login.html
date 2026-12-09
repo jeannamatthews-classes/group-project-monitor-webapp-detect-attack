@@ -3,6 +3,39 @@
 
 <head>
     <title>BBS Login</title>
+    {% if secure %}
+    <script>
+        window.addEventListener("load", () => {
+            async function digestMessage(message) {
+                // https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest
+                const msgUint8 = new TextEncoder().encode(message); // encode as (utf-8) Uint8Array
+                const hashBuffer = await window.crypto.subtle.digest("SHA-256", msgUint8); // hash the message
+                const hashHex = new Uint8Array(hashBuffer).toHex(); // Convert ArrayBuffer to hex string.
+                return hashHex;
+            }
+
+            const form = document.querySelector("#login-form");
+            const paswd = document.querySelector("#paswd")
+
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                // authentication is valid for 300 seconds (5 min)
+                time = Math.floor(Date.now() / 1000) + 300
+                digestMessage(paswd.value).then(
+                    (paswd_hash) => {
+                        digestMessage(paswd_hash + ":" + time).then(
+                            (salted_hash) => {
+                                console.log(salted_hash)
+                                console.log(time)
+                                paswd.value = salted_hash + ":" + time
+                                form.submit()
+                            }
+                        )
+                });
+            });
+        });
+    </script>
+    {% endif %}
 </head>
 
 <body>
@@ -12,7 +45,7 @@
         <h2 style="color: red;">Username or password is incorrect</h2>
     {% endif %}
 
-    <form>
+    <form id="login-form">
         <label for="user">Username: </label><br>
         <input type="text" id="user" name="user" autocorrect="off">
         <br>
