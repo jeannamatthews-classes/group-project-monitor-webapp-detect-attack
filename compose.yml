@@ -52,6 +52,7 @@ services:
   kafka:
     image: apache/kafka:4.4.0
     container_name: kafka
+    user: "1000:1000"
     hostname: kafka
     environment:
       - KAFKA_NODE_ID=1
