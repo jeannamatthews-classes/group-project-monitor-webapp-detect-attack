@@ -5,7 +5,7 @@ import bbs.users as users
 from bbs.db import init_db
 from os import getenv
 
-# vunlerability fix flags go here
+# vulnerability fix flags go here
 secure_auth = getenv("SECURE_AUTH").upper() == "TRUE"
 fix_sqli = getenv("FIX_SQLI").upper() == "TRUE"
 
