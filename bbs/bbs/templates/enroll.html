@@ -14,14 +14,11 @@
                 return hashHex;
             }
 
-            console.log("Page and resources are loaded");
-
             const form = document.querySelector("#enroll-form");
             const paswd = document.querySelector("#paswd")
 
             form.addEventListener("submit", (event) => {
                 event.preventDefault();
-                console.log("interupted!")
 
                 digestMessage(paswd.value).then(
                     (paswd_hash) => {
