@@ -1,0 +1,248 @@
+2026-12-08 23:59:27.133 UTC [1] LOG:  starting PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-08 23:59:27.135 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-08 23:59:27.135 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-08 23:59:27.143 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-08 23:59:27.158 UTC [33] LOG:  database system was shut down at 2026-12-08 23:59:24 UTC
+2026-12-08 23:59:27.176 UTC [1] LOG:  database system is ready to accept connections
+2026-12-09 00:00:26.998 UTC [50] LOG:  statement: SHOW logging_collector;
+2026-12-09 00:04:27.248 UTC [31] LOG:  checkpoint starting: time
+2026-12-09 00:04:27.279 UTC [31] LOG:  checkpoint complete: time: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.004 s, total=0.037 s; sync files=2, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=0 kB; lsn=0/01C46270, redo lsn=0/01C46218
+2026-12-09 00:05:42.753 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:05:42.755 UTC [57] LOG:  statement: CREATE TABLE IF NOT EXISTS users 
+	    (
+	        id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	        username VARCHAR(255) UNIQUE,
+	        password VARCHAR(255)
+	    );
+2026-12-09 00:05:42.763 UTC [57] LOG:  statement: CREATE TABLE IF NOT EXISTS posts 
+	    (
+	        id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	        uid INTEGER,
+	        content TEXT,
+	        FOREIGN KEY (uid) REFERENCES users(id)
+	    );
+2026-12-09 00:05:42.763 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:05:53.053 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:05:53.054 UTC [57] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 00:05:53.083 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:05:53.085 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:05:53.085 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:08:32.511 UTC [57] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 00:08:32.512 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:08:32.513 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:08:32.514 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = NULL
+2026-12-09 00:09:04.235 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:09:04.260 UTC [57] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 00:09:04.260 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:09:04.261 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:09:04.261 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:09:23.191 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:09:23.193 UTC [57] LOG:  statement: SELECT (id) FROM users WHERE username = 'sauce';
+2026-12-09 00:09:23.195 UTC [57] LOG:  statement: INSERT INTO posts (uid, content) VALUES (1,'blah
+	blhadlfhadlk
+	');
+2026-12-09 00:09:23.203 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:09:23.233 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:09:23.233 UTC [57] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 00:09:23.234 UTC [57] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 00:09:23.234 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:09:23.235 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:09:23.236 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:09:27.324 UTC [31] LOG:  checkpoint starting: time
+2026-12-09 00:09:28.089 UTC [31] LOG:  checkpoint complete: time: wrote 7 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.712 s, sync=0.029 s, total=0.766 s; sync files=7, longest=0.024 s, average=0.005 s; distance=3 kB, estimate=3 kB; lsn=0/01C46FE8, redo lsn=0/01C46F90
+2026-12-09 00:31:08.223 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:31:08.591 UTC [57] LOG:  statement: SELECT (id) FROM users WHERE username = 'sauce';
+2026-12-09 00:31:08.610 UTC [57] LOG:  statement: INSERT INTO posts (uid, content) VALUES (1,'hello');
+2026-12-09 00:31:08.694 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:31:08.744 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:31:08.745 UTC [57] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 00:31:08.746 UTC [57] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 00:31:08.748 UTC [57] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 00:31:08.749 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:31:08.752 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:31:08.752 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:31:11.168 UTC [57] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 00:31:11.169 UTC [57] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 00:31:11.170 UTC [57] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 00:31:11.170 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:31:11.171 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:31:11.172 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = NULL
+2026-12-09 00:31:20.996 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:31:29.287 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:31:29.313 UTC [57] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 00:31:29.314 UTC [57] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 00:31:29.315 UTC [57] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 00:31:29.315 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:31:29.316 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:31:29.316 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:34:27.452 UTC [31] LOG:  checkpoint starting: time
+2026-12-09 00:34:29.749 UTC [31] LOG:  checkpoint complete: time: wrote 4 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.088 s, sync=0.275 s, total=2.336 s; sync files=5, longest=0.145 s, average=0.055 s; distance=0 kB, estimate=3 kB; lsn=0/01C473B8, redo lsn=0/01C47360
+2026-12-09 00:56:27.882 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:56:27.979 UTC [57] LOG:  statement: SELECT (id) FROM users WHERE username = 'sauce';
+2026-12-09 00:56:27.982 UTC [57] LOG:  statement: INSERT INTO posts (uid, content) VALUES (1,'UNION SELECT
+	');
+2026-12-09 00:56:28.010 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:56:28.050 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:56:28.050 UTC [57] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 00:56:28.052 UTC [57] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 00:56:28.053 UTC [57] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 00:56:28.053 UTC [57] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 00:56:28.053 UTC [57] LOG:  statement: COMMIT
+2026-12-09 00:56:28.055 UTC [57] LOG:  statement: BEGIN
+2026-12-09 00:56:28.055 UTC [57] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 00:59:28.922 UTC [31] LOG:  checkpoint starting: time
+2026-12-09 00:59:29.487 UTC [31] LOG:  checkpoint complete: time: wrote 4 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.460 s, sync=0.026 s, total=0.588 s; sync files=5, longest=0.012 s, average=0.006 s; distance=1 kB, estimate=2 kB; lsn=0/01C477D8, redo lsn=0/01C47780
+2026-12-09 16:58:19.527 UTC [1] LOG:  starting PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-09 16:58:19.528 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-09 16:58:19.528 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-09 16:58:19.534 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09 16:58:19.544 UTC [32] LOG:  database system was interrupted; last known up at 2026-12-09 00:59:29 UTC
+2026-12-09 16:58:20.089 UTC [32] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-09 16:58:20.108 UTC [32] LOG:  redo starts at 0/01C47780
+2026-12-09 16:58:20.108 UTC [32] LOG:  invalid record length at 0/01C47890: expected at least 24, got 0
+2026-12-09 16:58:20.108 UTC [32] LOG:  redo done at 0/01C47858 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-09 16:58:20.134 UTC [30] LOG:  checkpoint starting: end-of-recovery fast wait
+2026-12-09 16:58:20.157 UTC [30] LOG:  checkpoint complete: end-of-recovery fast wait: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.009 s, sync=0.005 s, total=0.034 s; sync files=2, longest=0.004 s, average=0.003 s; distance=0 kB, estimate=0 kB; lsn=0/01C47890, redo lsn=0/01C47890
+2026-12-09 16:58:20.168 UTC [1] LOG:  database system is ready to accept connections
+2026-12-09 16:58:23.115 UTC [36] LOG:  statement: BEGIN
+2026-12-09 16:58:23.117 UTC [36] LOG:  statement: CREATE TABLE IF NOT EXISTS users 
+	    (
+	        id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	        username VARCHAR(255) UNIQUE,
+	        password VARCHAR(255)
+	    );
+2026-12-09 16:58:23.120 UTC [36] LOG:  statement: CREATE TABLE IF NOT EXISTS posts 
+	    (
+	        id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	        uid INTEGER,
+	        content TEXT,
+	        FOREIGN KEY (uid) REFERENCES users(id)
+	    );
+2026-12-09 16:58:23.120 UTC [36] LOG:  statement: COMMIT
+2026-12-09 16:58:23.760 UTC [36] LOG:  statement: BEGIN
+2026-12-09 16:58:23.760 UTC [36] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 16:58:23.771 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 16:58:23.778 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 16:58:23.778 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 16:58:23.779 UTC [36] LOG:  statement: COMMIT
+2026-12-09 16:58:23.779 UTC [36] LOG:  statement: BEGIN
+2026-12-09 16:58:23.779 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = NULL
+2026-12-09 16:58:41.770 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = NULL
+2026-12-09 16:58:49.518 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 16:58:49.531 UTC [36] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 16:58:49.531 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 16:58:49.531 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 16:58:49.531 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 16:58:49.531 UTC [36] LOG:  statement: COMMIT
+2026-12-09 16:58:49.531 UTC [36] LOG:  statement: BEGIN
+2026-12-09 16:58:49.531 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 16:58:59.437 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 16:58:59.438 UTC [36] LOG:  statement: SELECT (id) FROM users WHERE username = 'sauce';
+2026-12-09 16:58:59.438 UTC [36] LOG:  statement: INSERT INTO posts (uid, content) VALUES (1,'UNION SELECT
+	');
+2026-12-09 16:58:59.444 UTC [36] LOG:  statement: COMMIT
+2026-12-09 16:58:59.456 UTC [36] LOG:  statement: BEGIN
+2026-12-09 16:58:59.456 UTC [36] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 16:58:59.456 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 16:58:59.457 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 16:58:59.457 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 16:58:59.457 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 16:58:59.457 UTC [36] LOG:  statement: COMMIT
+2026-12-09 16:58:59.458 UTC [36] LOG:  statement: BEGIN
+2026-12-09 16:58:59.458 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:02:53.867 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:02:53.868 UTC [36] LOG:  statement: SELECT (id) FROM users WHERE username = 'sauce';
+2026-12-09 17:02:53.868 UTC [36] LOG:  statement: INSERT INTO posts (uid, content) VALUES (1,'AND here OR');
+2026-12-09 17:02:53.869 UTC [36] LOG:  statement: COMMIT
+2026-12-09 17:02:53.884 UTC [36] LOG:  statement: BEGIN
+2026-12-09 17:02:53.884 UTC [36] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 17:02:53.885 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:02:53.885 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:02:53.886 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:02:53.886 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:02:53.886 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:02:53.886 UTC [36] LOG:  statement: COMMIT
+2026-12-09 17:02:53.887 UTC [36] LOG:  statement: BEGIN
+2026-12-09 17:02:53.887 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:03:19.665 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:03:19.665 UTC [36] LOG:  statement: SELECT (id) FROM users WHERE username = 'sauce';
+2026-12-09 17:03:19.665 UTC [36] LOG:  statement: INSERT INTO posts (uid, content) VALUES (1,'UNION SELECT');
+2026-12-09 17:03:19.666 UTC [36] LOG:  statement: COMMIT
+2026-12-09 17:03:19.681 UTC [36] LOG:  statement: BEGIN
+2026-12-09 17:03:19.682 UTC [36] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 17:03:19.682 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:03:19.683 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:03:19.683 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:03:19.683 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:03:19.683 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:03:19.684 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:03:19.684 UTC [36] LOG:  statement: COMMIT
+2026-12-09 17:03:19.684 UTC [36] LOG:  statement: BEGIN
+2026-12-09 17:03:19.685 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:03:20.244 UTC [30] LOG:  checkpoint starting: time
+2026-12-09 17:03:20.712 UTC [30] LOG:  checkpoint complete: time: wrote 4 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.416 s, sync=0.012 s, total=0.469 s; sync files=5, longest=0.005 s, average=0.003 s; distance=1 kB, estimate=1 kB; lsn=0/01C47F08, redo lsn=0/01C47EB0
+2026-12-09 17:24:06.759 UTC [36] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 17:24:06.772 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:06.774 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:06.775 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:06.775 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:06.775 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:06.775 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:06.776 UTC [36] LOG:  statement: COMMIT
+2026-12-09 17:24:06.778 UTC [36] LOG:  statement: BEGIN
+2026-12-09 17:24:06.778 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = NULL
+2026-12-09 17:24:16.769 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:24:16.801 UTC [36] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 17:24:16.801 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:16.801 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:16.802 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:16.802 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:16.802 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:16.802 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:16.803 UTC [36] LOG:  statement: COMMIT
+2026-12-09 17:24:16.803 UTC [36] LOG:  statement: BEGIN
+2026-12-09 17:24:16.803 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:24:18.343 UTC [36] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 17:24:18.343 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:18.344 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:18.344 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:18.344 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:18.344 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:18.344 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:24:18.344 UTC [36] LOG:  statement: COMMIT
+2026-12-09 17:24:18.345 UTC [36] LOG:  statement: BEGIN
+2026-12-09 17:24:18.345 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = NULL
+2026-12-09 17:24:27.929 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:24:33.535 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:24:41.720 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:24:47.068 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:25:03.438 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:25:09.741 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:25:09.752 UTC [36] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 17:25:09.752 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:25:09.753 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:25:09.753 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:25:09.753 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:25:09.753 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:25:09.754 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:25:09.754 UTC [36] LOG:  statement: COMMIT
+2026-12-09 17:25:09.754 UTC [36] LOG:  statement: BEGIN
+2026-12-09 17:25:09.755 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:45:56.920 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:45:56.931 UTC [36] LOG:  statement: SELECT (id) FROM users WHERE username = 'sauce';
+2026-12-09 17:45:56.933 UTC [36] LOG:  statement: INSERT INTO posts (uid, content) VALUES (1,'UNION SELECT');
+2026-12-09 17:45:56.950 UTC [36] LOG:  statement: COMMIT
+2026-12-09 17:45:56.984 UTC [36] LOG:  statement: BEGIN
+2026-12-09 17:45:56.984 UTC [36] LOG:  statement: SELECT uid,content FROM posts;
+2026-12-09 17:45:56.986 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:45:56.986 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:45:56.987 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:45:56.987 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:45:56.987 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:45:56.987 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:45:56.988 UTC [36] LOG:  statement: SELECT (username) FROM users WHERE id = 1;
+2026-12-09 17:45:56.988 UTC [36] LOG:  statement: COMMIT
+2026-12-09 17:45:56.989 UTC [36] LOG:  statement: BEGIN
+2026-12-09 17:45:56.989 UTC [36] LOG:  statement: SELECT password FROM users WHERE username = 'sauce'
+2026-12-09 17:48:21.379 UTC [30] LOG:  checkpoint starting: time
+2026-12-09 17:48:21.934 UTC [30] LOG:  checkpoint complete: time: wrote 4 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.451 s, sync=0.057 s, total=0.561 s; sync files=5, longest=0.047 s, average=0.012 s; distance=1 kB, estimate=1 kB; lsn=0/01C48460, redo lsn=0/01C48408
