@@ -97,7 +97,8 @@ Microsoft Copilot chat, provide by Clarkson as a part of Office 365, was used to
 
 ```mermaid
 flowchart LR
-    c(Clients)
+    c(Users)
+    a[Attacker]
     subgraph frontend["Frontend services"]
         nginx["nginx"]
         bbs["BBS"]
@@ -107,10 +108,11 @@ flowchart LR
         p["PostgreSQL"]
         k["Apache Kafka"]
     end
-    subgraph Attacker
+    subgraph "Attacker's Infrastructure"
         mitm["mitmproxy"]
     end
-    c ---|"HTTP - 8000\nHTTPS - 8001"| mitm
+    a ---|"HTTPS - 8001\n(Attacker Interface)"| mitm
+    c ---|"HTTP/HTTPS - 8000"| mitm
     c ---|"HTTP - 5080\nHTTPS - 5443"| nginx
     c ---|"HTTP/WS\nPort 8080"| mp
     mitm ----|"HTTP\nPort 5000"| bbs
