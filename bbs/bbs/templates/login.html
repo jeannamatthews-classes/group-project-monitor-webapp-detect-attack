@@ -14,14 +14,11 @@
                 return hashHex;
             }
 
-            console.log("Page and resources are loaded");
-
             const form = document.querySelector("#login-form");
             const paswd = document.querySelector("#paswd")
 
             form.addEventListener("submit", (event) => {
                 event.preventDefault();
-                console.log("interupted!")
                 // authentication is valid for 300 seconds (5 min)
                 time = Math.floor(Date.now() / 1000) + 300
                 digestMessage(paswd.value).then(
