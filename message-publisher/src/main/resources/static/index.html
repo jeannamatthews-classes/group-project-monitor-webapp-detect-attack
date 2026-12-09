@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>BBS Messages</title>
+
+        <script src="https://cdn.jsdelivr.net/npm/sockjs-client/dist/sockjs.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/stompjs/lib/stomp.min.js"></script>
+    </head>
+    <body>
+
+        <h2>BBS Messages</h2>
+
+        <ul id="messages"></ul>
+
+        <script>
+            const socket = new SockJS('/ws');
+            const stompClient = Stomp.over(socket);
+
+            stompClient.connect({}, function() {
+
+                stompClient.subscribe('/topic/messages', function(msg) {
+
+                    const li = document.createElement('li');
+                    li.innerText = msg.body;
+
+                    document.getElementById('messages')
+                        .appendChild(li);
+
+                });
+
+            });
+        </script>
+
+    </body>
+</html>
