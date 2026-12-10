@@ -45,27 +45,24 @@ def main_page():
 def login_page():
     user = request.args.get("user")
     paswd = request.args.get("paswd")
+
     if user is not None and paswd is not None:
-
-        paswd = request.args.get("paswd")
-        if user is not None and paswd is not None:
-            if users.check_auth(user, paswd, db, secure_auth):
-                app.logger.info("Authentication succeeded")
-                r = make_response(redirect("/"))
-                r.set_cookie(
-                    "username",
-                    user,
-                    httponly=True,
-                    secure=secure_auth,
-                    samesite="Lax",
-                )
-                return r
-            else:
-                app.logger.warning("Authentication failed")
-                return render_template("login.html", try_again=True, secure=secure_auth)
+        if users.check_auth(user, paswd, db, secure_auth):
+            app.logger.info("Authentication succeeded")
+            r = make_response(redirect("/"))
+            r.set_cookie(
+                "username",
+                user,
+                httponly=True,
+                secure=secure_auth,
+                samesite="Lax",
+            )
+            return r
         else:
-            return render_template("login.html", try_again=False, secure=secure_auth)
-
+            app.logger.warning("Authentication failed")
+            return render_template("login.html", try_again=True, secure=secure_auth)
+    else:
+        return render_template("login.html", try_again=False, secure=secure_auth)
 
 @app.route("/logout")
 def logout_page():
