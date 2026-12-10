@@ -11,6 +11,9 @@ services:
     depends_on:
       - postgres
       - kafka
+    volumes:
+      - ./logs:/var/log/bbs
+
   proxy:
     build: ./nginx
     container_name: proxy
@@ -19,6 +22,7 @@ services:
       - 5443:443
     depends_on:
       - bbs
+
   message-publisher:
     build: ./message-publisher
     container_name: message-publisher
@@ -28,6 +32,7 @@ services:
       - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
     depends_on:
       - kafka
+
   postgres:
     image: postgres:19.0
     container_name: postgres
@@ -35,6 +40,9 @@ services:
     environment:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=bbs
+    volumes:
+      - ./logs/postgres:/var/log/postgresql
+
   mitmproxy:
     image: mitmproxy/mitmproxy:12.3.1
     container_name: mitmproxy
@@ -42,9 +50,11 @@ services:
       - 8000:8080
       - 8001:8081
     command: ["mitmweb","--web-host","0.0.0.0","--mode","reverse:http://bbs:5000/","--set","web_password=password"]
+
   kafka:
     image: apache/kafka:4.4.0
     container_name: kafka
+    user: "1000:1000"
     hostname: kafka
     environment:
       - KAFKA_NODE_ID=1
