@@ -6,20 +6,17 @@ import bbs.users as users
 import logging
 from bbs.db import init_db
 from os import getenv
+import os  # ADDED: creates the log directory if it doesn't exist
+from logging.handlers import RotatingFileHandler  # ADDED: writes logs to a file and limits its size
 
 # vulnerability fix flags go here
 secure_auth = getenv("SECURE_AUTH").upper() == "TRUE"
 fix_sqli = getenv("FIX_SQLI").upper() == "TRUE"
 
-import logging  # ADDED: provides Python's logging tools
-import os  # ADDED: creates the log directory if it doesn't exist
-from logging.handlers import RotatingFileHandler  # ADDED: writes logs to a file and limits its size
-
 db = init_db()
 
 app = Flask(__name__)
 logging.basicConfig(level=logging.INFO)
-
 
 os.makedirs("/var/log/bbs", exist_ok=True)  # ADDED: ensures the container's log directory exists
 
