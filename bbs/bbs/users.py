@@ -1,15 +1,10 @@
 from flask import request
 import psycopg2
-<<<<<<< HEAD
+import hashlib
+from datetime import datetime
 import logging
 
 logger = logging.getLogger(__name__)
-
-=======
-import hashlib
-from datetime import datetime
->>>>>>> 3a3eb9d8e82daf0b8a66ffbe0308d2490a41076b
-
 
 def create_user(username: str, password: str, db: psycopg2.connection):
     cur = db.cursor()
@@ -28,25 +23,20 @@ def check_auth(username: str, password: str, db: psycopg2.connection, secure: bo
     cur.execute("SELECT password FROM users WHERE username = %s",(username,))
     real_passwd = cur.fetchone()
     cur.close()
-    
+
     if real_passwd is None:
         logger.warning("Authentication failed")
         return False
 
     real_passwd = real_passwd[0]
 
-    if password == real_passwd:
-        logger.info("Authentication succeeded")
-        return True
-    else:
-        logger.warning("Authentication failed")
-        return False
     # secure password hash check
     if secure:
         try:
             expire = int(password.split(":")[1])
         except (IndexError,AttributeError):
             # bad format
+            logger.warning("Authentication failed")
             return False
         pre_digest: str = real_passwd + ":" + str(expire)
         real_digest: str = hashlib.sha256(pre_digest.encode('utf-8')).hexdigest()
@@ -56,16 +46,21 @@ def check_auth(username: str, password: str, db: psycopg2.connection, secure: bo
 
         if expire < unix_timestamp:
             # expired
+            logger.warning("Authentication failed")
             return False
 
         if real_digest == user_digest:
+            logger.info("Authentication succeeded")
             return True
-        else: 
+        else:
+            logger.warning("Authentication failed")
             return False
     else:
         if password == real_passwd:
+            logger.info("Authentication succeeded")
             return True
-        else: 
+        else:
+            logger.warning("Authentication failed")
             return False
 
 def make_valid_cookie(password: str):

@@ -12,7 +12,7 @@ services:
       - postgres
       - kafka
     volumes:
-      - ./logs:/var/log/bbs  # <--- KEPT VANIA'S LOG MOUNT
+      - ./logs:/var/log/bbs
 
   proxy:
     build: ./nginx
@@ -36,25 +36,12 @@ services:
   postgres:
     image: postgres:19.0
     container_name: postgres
-    command:
-      - postgres
-      - -c
-      - logging_collector=on
-      - -c
-      - log_destination=stderr
-      - -c
-      - log_directory=/var/log/postgresql
-      - -c
-      - log_filename=postgresql.log
-      - -c
-      - log_statement=all
+    command: ["postgres", "-c", "log_statement=all"]
     environment:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=bbs
-<<<<<<< HEAD
     volumes:
       - ./logs/postgres:/var/log/postgresql
-=======
 
   mitmproxy:
     image: mitmproxy/mitmproxy:12.3.1
@@ -78,5 +65,3 @@ services:
       - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
       - KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka:9093
       - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
-      
->>>>>>> 3a3eb9d8e82daf0b8a66ffbe0308d2490a41076b
