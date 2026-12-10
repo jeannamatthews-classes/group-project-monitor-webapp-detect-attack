@@ -36,7 +36,7 @@ file_handler.setLevel(logging.INFO)  # ADDED: records INFO-level events and more
 app.logger.addHandler(file_handler)  # ADDED: connects the file handler to Flask's logger
 app.logger.setLevel(logging.INFO)  # ADDED: allows INFO-level events through Flask's logger
 
-app.logger.info("monitoring test")  # ADDED TEMPORARILY: writes a test line; remove after confirming the file appears
+#app.logger.info("monitoring test")  # ADDED TEMPORARILY: writes a test line; remove after confirming the file appears
 
 @app.route("/")
 def main_page():
@@ -49,16 +49,26 @@ def login_page():
     user = request.args.get("user")
     paswd = request.args.get("paswd")
     if user is not None and paswd is not None:
-        if users.check_auth(user,paswd,db, secure_auth):
-            r = make_response(redirect("/"))
-            r.set_cookie("username",user)
-            r.set_cookie("password",paswd)
-            return r
+
+        paswd = request.args.get("paswd")
+        if user is not None and paswd is not None:
+            if users.check_auth(user, paswd, db, secure_auth):
+                app.logger.info("Authentication succeeded")
+                r = make_response(redirect("/"))
+                r.set_cookie(
+                    "username",
+                    user,
+                    httponly=True,
+                    secure=secure_auth,
+                    samesite="Lax",
+                )
+                return r
+            else:
+                app.logger.warning("Authentication failed")
+                return render_template("login.html", try_again=True, secure=secure_auth)
         else:
-            # When user enters invalid credentials
-            return render_template("login.html", try_again = True, secure = secure_auth)
-    else:
-        return render_template("login.html", try_again = False, secure = secure_auth)
+            return render_template("login.html", try_again=False, secure=secure_auth)
+
 
 @app.route("/logout")
 def logout_page():
